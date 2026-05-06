@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllSewa - Professional Home Services</title>
+    <meta name="description" content="Book professional home services including electricians, plumbers, and more.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Include Phosphor Icons for modern iconography -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="app.navigate('home')">
+                <i class="ph-fill ph-house-line"></i>
+                AllSewa
+            </div>
+            <div class="nav-actions">
+                <div id="user-profile" class="hidden">
+                    <span id="user-greeting">Hi, User</span>
+                    <button class="btn btn-outline" onclick="app.logout()">Logout</button>
+                </div>
+                <div id="login-buttons">
+                    <button class="btn btn-ghost" onclick="app.login('user')">
+                        <i class="ph ph-user"></i> Login
+                    </button>
+                    <button class="btn btn-primary" onclick="app.login('admin')">
+                        <i class="ph ph-shield-check"></i> Admin Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-content">
+        <!-- Dynamic content will be injected here -->
+    </main>
+
+    <template id="home-template">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Professional Services at Your Doorstep</h1>
+                <p>Get experts for home repairs, cleaning, and more</p>
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Search for a service...">
+                    <button class="btn btn-primary">Search</button>
+                </div>
+            </div>
+            <div class="hero-bg"></div>
+        </section>
+
+        <section class="services-section">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <button class="btn btn-outline admin-only" onclick="app.showAddServiceModal()">
+                    <i class="ph ph-plus"></i> Add Service
+                </button>
+            </div>
+            <div id="services-grid" class="grid">
+                <!-- Services will be populated here -->
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="about-container">
+                <div class="about-content">
+                    <h2>Why Choose AllSewa?</h2>
+                    <p>We connect you with top-rated, background-checked professionals for all your home service needs.
+                        From quick fixes to major renovations, our experts are just a click away.</p>
+                    <ul class="about-features">
+                        <li>
+                            <i class="ph-fill ph-check-circle"></i>
+                            <div>
+                                <strong>Verified Professionals</strong>
+                                <span>Every expert is thoroughly vetted and background-checked.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="ph-fill ph-shield-check"></i>
+                            <div>
+                                <strong>Quality Guarantee</strong>
+                                <span>We stand behind our work with a 30-day service guarantee.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="ph-fill ph-clock"></i>
+                            <div>
+                                <strong>On-Time Service</strong>
+                                <span>Our professionals arrive on schedule, every time.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=800&auto=format&fit=crop"
+                        alt="Home Services">
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="service-details-template">
+        <div class="container page-content">
+            <button class="btn btn-ghost back-btn" onclick="app.navigate('home')">
+                <i class="ph ph-arrow-left"></i> Back to Services
+            </button>
+
+            <div class="service-header-card">
+                <div class="service-icon-large">
+                    <i class="ph ph-lightning"></i>
+                </div>
+                <div class="service-info">
+                    <h1 id="detail-service-name">Service Name</h1>
+                    <p id="detail-service-desc">Service description goes here.</p>
+                </div>
+                <button class="btn btn-primary admin-only ml-auto" onclick="app.showAddMemberModal()">
+                    <i class="ph ph-user-plus"></i> Add Professional
+                </button>
+            </div>
+
+            <div class="sub-services-section">
+                <h2>What's Included</h2>
+                <div id="sub-services-list" class="sub-services-grid">
+                    <!-- Sub-services will be populated here -->
+                </div>
+            </div>
+
+            <div class="members-section">
+                <h2>Professionals Available</h2>
+                <div id="members-list" class="members-grid">
+                    <!-- Members will be populated here -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Modals -->
+    <div id="add-service-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Service</h3>
+                <button class="icon-btn" onclick="app.closeModal('add-service-modal')">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Service Name</label>
+                    <input type="text" id="new-service-name" placeholder="e.g. Carpentry">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="new-service-desc" placeholder="Brief description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Icon (Phosphor Icon Name)</label>
+                    <input type="text" id="new-service-icon" placeholder="e.g. hammer">
+                </div>
+                <button class="btn btn-primary w-100" onclick="app.addService()">Add Service</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-member-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Professional</h3>
+                <button class="icon-btn" onclick="app.closeModal('add-member-modal')">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="new-member-name" placeholder="e.g. John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Phone Contact (Admin Only)</label>
+                    <input type="text" id="new-member-phone" placeholder="e.g. +1 234 567 8900">
+                </div>
+                <div class="form-group">
+                    <label>Experience (Years)</label>
+                    <input type="number" id="new-member-exp" placeholder="e.g. 5">
+                </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    <input type="number" step="0.1" id="new-member-rating" placeholder="e.g. 4.8">
+                </div>
+                <button class="btn btn-primary w-100" onclick="app.addMember()">Add Professional</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
